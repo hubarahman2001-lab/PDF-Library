@@ -11,10 +11,11 @@ A personal bookshelf in the browser. Add your own PDFs and text books, see them 
 - **Classics:** 23 public-domain books (Sherlock Holmes, Pride and Prejudice, Agatha Christie, Dracula and more) on wooden shelves with drawn covers. Tap one to download it from Project Gutenberg onto your device.
 - **Notes and ratings:** rate each book 1 to 5 stars, write a comment, bookmark pages and add a note to each bookmark. A Continue reading card remembers your last book and place.
 - **Page turning or scrolling:** switch any time with the button in the reader. Pages: arrow keys, swipe or tap the sides. Scroll: pages stack and load as you go.
+- **Comics:** add your own `.cbz` files (a zip of page images). Manga reads as pages; webtoons and manhwa read best in Scroll mode. `.cbr` (rar) is not supported: convert it to `.cbz` first.
 - **Find free books:** links to Project Gutenberg, Open Library and Standard Ebooks (public domain or openly licensed only), plus a Project Gutenberg search. Download a book there, then add it to your shelf.
 - **Your books stay on your device.** They are stored in your browser and never uploaded. Press and hold a cover (or right-click) to rename or remove a book.
 
 Only add books you have the right to read. Clearing your browser data removes the shelf, so keep your original files.
 
 ## Copyright
-© 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. PDF.js (Apache 2.0) and the fonts (SIL OFL) keep their own licences, see LICENSE.
+© 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. PDF.js (Apache 2.0), JSZip (MIT, see vendor/LICENSE-jszip.txt) and the fonts (SIL OFL) keep their own licences, see LICENSE.

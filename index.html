@@ -95,7 +95,7 @@ main{padding:22px clamp(16px,4vw,44px) 60px}
   <h1>PDF <i>Library</i></h1><div class="sp"></div>
   <input id="q" type="search" placeholder="Search my books" aria-label="Search my books">
   <button class="btn" id="add">Add books</button>
-  <input type="file" id="file" accept=".pdf,.txt,application/pdf,text/plain" multiple hidden>
+  <input type="file" id="file" accept=".pdf,.txt,.cbz,.zip,application/pdf,text/plain" multiple hidden>
 </header>
 <div class="tabs" id="tabs" role="group" aria-label="Show"></div>
 <main id="main"></main>
@@ -117,6 +117,7 @@ main{padding:22px clamp(16px,4vw,44px) 60px}
 </div>
 <div id="toast" role="status"></div>
 <script src="vendor/pdf.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
 <script>
 /* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 (()=>{
@@ -138,12 +139,21 @@ async function cover(doc){
   try{const p=await doc.getPage(1),v0=p.getViewport({scale:1}),sc=300/v0.width,v=p.getViewport({scale:sc}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;
     await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;return c.toDataURL('image/jpeg',.72);}catch(e){return null;}
 }
+// ---------- comics: .cbz / .zip of page images (manga, manhwa, webcomics you own) ----------
+const natural=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
+async function openCbz(f){
+  const z=await JSZip.loadAsync(f),names=Object.keys(z.files).filter(n=>!z.files[n].dir&&/\.(jpe?g|png|webp|gif|avif)$/i.test(n)&&!/(^|\/)(__MACOSX|\.)/.test(n)).sort(natural);
+  if(!names.length)throw new Error('no images');const mime=n=>/png$/i.test(n)?'image/png':/webp$/i.test(n)?'image/webp':/gif$/i.test(n)?'image/gif':/avif$/i.test(n)?'image/avif':'image/jpeg';
+  return {numPages:names.length,cbz:true,async getPage(n){const nm=names[n-1],bl=new Blob([await z.files[nm].async('uint8array')],{type:mime(nm)}),bm=await createImageBitmap(bl);
+    return {getViewport:({scale})=>({width:bm.width*scale,height:bm.height*scale}),render:({canvasContext,viewport})=>({promise:Promise.resolve().then(()=>{canvasContext.drawImage(bm,0,0,viewport.width,viewport.height);bm.close&&bm.close();})})};}};
+}
 async function addFile(f){
-  const isPdf=/\.pdf$/i.test(f.name)||f.type==='application/pdf',isTxt=/\.txt$/i.test(f.name);
-  if(!isPdf&&!isTxt){toast(f.name+' is not a PDF or text file');return;}
-  const b={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:f.name.replace(/\.(pdf|txt)$/i,'').replace(/[_-]+/g,' ').trim(),type:isPdf?'pdf':'txt',size:f.size,added:Date.now(),opened:0,page:1,pages:1,star:false,bms:[],cover:null};
+  const isCbz=/\.(cbz|zip)$/i.test(f.name),isPdf=/\.pdf$/i.test(f.name)||f.type==='application/pdf'||isCbz,isTxt=/\.txt$/i.test(f.name);
+  if(!isPdf&&!isTxt){toast(f.name+' is not a PDF, comic (.cbz) or text file');return;}
+  const b={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:f.name.replace(/\.(pdf|txt|cbz|zip)$/i,'').replace(/[_-]+/g,' ').trim(),type:isPdf?'pdf':'txt',size:f.size,added:Date.now(),opened:0,page:1,pages:1,star:false,bms:[],cover:null};
   try{
-    if(isPdf){const buf=await f.arrayBuffer(),doc=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;b.pages=doc.numPages;b.cover=await cover(doc);
+    if(isCbz){const doc=await openCbz(f);b.kind='cbz';b.pages=doc.numPages;b.cover=await cover(doc);}
+    else if(isPdf){const buf=await f.arrayBuffer(),doc=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;b.pages=doc.numPages;b.cover=await cover(doc);
       try{const m=await doc.getMetadata();if(m.info&&m.info.Title&&m.info.Title.trim().length>1&&!/^(untitled|microsoft word)/i.test(m.info.Title.trim()))b.title=m.info.Title.trim();}catch(e){}}
     else{b.pages=100;}
     await tx(['books','files'],'readwrite',t=>{t.objectStore('files').put(f,b.id);t.objectStore('books').put(b);});
@@ -259,7 +269,7 @@ async function openBook(b){
   R.b=b;b.opened=Date.now();$('#rd').classList.add('on');$('#rtitle').textContent=b.title;document.body.style.overflow='hidden';
   if(b.type==='pdf'){
     cnv.style.display='block';txt.classList.remove('on');
-    try{R.doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;}catch(e){toast('Could not open this PDF');closeBook();return;}
+    try{R.doc=b.kind==='cbz'?await openCbz(f):await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;}catch(e){toast('Could not open this '+(b.kind==='cbz'?'comic':'PDF'));closeBook();return;}
     R.zoom=0;$('#zi').disabled=$('#zo').disabled=false;go(b.page||1);applyMode();
   }else{
     cnv.style.display='none';txt.classList.add('on');txt.textContent=await f.text();$('#pn').style.display=$('#prev').style.display=$('#next').style.display=$('#of').style.display='none';$('#zi').disabled=$('#zo').disabled=true;
@@ -294,13 +304,13 @@ async function buildScroll(){
   const doc=R.doc,p1=await doc.getPage(1),v0=p1.getViewport({scale:1}),W=(view.clientWidth-32)*(R.zoom||1),H=W*v0.height/v0.width,c=document.createElement('div');c.id='pdfs';c.style.width=W+'px';R.ph=H+14;view.appendChild(c);
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.firstChild){io.unobserve(e.target);rend(e.target,W);}}),{root:view,rootMargin:'700px'});
   for(let i=1;i<=doc.numPages;i++){const d=document.createElement('div');d.className='pgph';d.style.height=H+'px';d.dataset.n=i;c.appendChild(d);io.observe(d);}
-  view.scrollTop=(R.page-1)*R.ph;
+  setTimeout(()=>{const k=c.children[R.page-1];if(k)view.scrollTop=k.offsetTop;},60);
 }
-async function rend(d,W){const p=await R.doc.getPage(+d.dataset.n),v0=p.getViewport({scale:1}),dpr=Math.min(2,devicePixelRatio||1),v=p.getViewport({scale:W/v0.width*dpr}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;d.appendChild(c);await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;}
+async function rend(d,W){const p=await R.doc.getPage(+d.dataset.n),v0=p.getViewport({scale:1}),dpr=Math.min(2,devicePixelRatio||1),v=p.getViewport({scale:W/v0.width*dpr}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;d.style.height=(v0.height*W/v0.width)+'px';d.appendChild(c);await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;}
 $('#mode').onclick=()=>{MODE=MODE==='page'?'scroll':'page';try{localStorage.setItem('pl-mode',MODE);}catch(e){}applyMode();toast(MODE==='page'?'Page turning':'Scrolling');};
 function go(n){
   if(R.b&&R.b.type==='txt'){if(MODE==='page'){R.tp=Math.max(0,Math.min(R.tn-1,(n|0)-1));showTxt(true);}return;}
-  if(R.doc&&MODE==='scroll'&&$('#pdfs')){n=Math.max(1,Math.min(R.doc.numPages,n|0||1));R.page=R.b.page=n;$('#pn').value=n;view.scrollTo({top:(n-1)*R.ph,behavior:'smooth'});clearTimeout(go.t);go.t=setTimeout(()=>putBook(R.b),400);return;}
+  if(R.doc&&MODE==='scroll'&&$('#pdfs')){n=Math.max(1,Math.min(R.doc.numPages,n|0||1));R.page=R.b.page=n;$('#pn').value=n;{const k=$('#pdfs').children[n-1];view.scrollTo({top:k?k.offsetTop:0,behavior:'smooth'});}clearTimeout(go.t);go.t=setTimeout(()=>putBook(R.b),400);return;}
   if(!R.doc)return;n=Math.max(1,Math.min(R.doc.numPages,n|0||1));R.page=n;R.b.page=n;R.b.pages=R.doc.numPages;
   $('#pn').value=n;$('#pn').max=R.doc.numPages;$('#of').textContent='/ '+R.doc.numPages;view.scrollTop=0;draw();
   clearTimeout(go.t);go.t=setTimeout(()=>putBook(R.b),400);
@@ -312,7 +322,7 @@ function closeBook(){$('#rd').classList.remove('on');$('#bms').classList.remove(
 $('#rback').onclick=closeBook;
 addEventListener('keydown',e=>{if(!$('#rd').classList.contains('on')||e.target.tagName==='INPUT')return;
   if(e.key==='Escape')closeBook();else if(R.b&&(R.doc||MODE==='page')){if(e.key==='ArrowRight'||e.key==='PageDown')go(curPage()+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(curPage()-1);else if(e.key==='+'||e.key==='=')$('#zi').click();else if(e.key==='-')$('#zo').click();}});
-view.addEventListener('scroll',()=>{if(R.b&&R.doc&&MODE==='scroll'&&R.ph){const n=Math.min(R.doc.numPages,Math.floor((view.scrollTop+view.clientHeight*.3)/R.ph)+1);if(n!==R.page){R.page=R.b.page=n;$('#pn').value=n;clearTimeout(go.t);go.t=setTimeout(()=>putBook(R.b),500);}}
+view.addEventListener('scroll',()=>{if(R.b&&R.doc&&MODE==='scroll'&&R.ph){const ch=$('#pdfs')?[...$('#pdfs').children]:[],yy=view.scrollTop+view.clientHeight*.3;let n=1;for(let i=0;i<ch.length;i++){if(ch[i].offsetTop<=yy)n=i+1;else break;}if(n!==R.page){R.page=R.b.page=n;$('#pn').value=n;clearTimeout(go.t);go.t=setTimeout(()=>putBook(R.b),500);}}
   if(R.b&&R.b.type==='txt'&&MODE==='scroll'){const mx=view.scrollHeight-view.clientHeight;R.b.pct=mx>0?Math.round(view.scrollTop/mx*100):0;clearTimeout(view.st);view.st=setTimeout(()=>putBook(R.b),500);}});
 let sx=0;view.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
 view.addEventListener('touchend',e=>{if(!R.b||MODE!=='page'||(R.doc&&R.zoom>1.05))return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>70)go(curPage()+(d<0?1:-1));},{passive:true});
