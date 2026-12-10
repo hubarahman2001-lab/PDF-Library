@@ -8,6 +8,7 @@ A personal bookshelf in the browser. Add your own PDFs and text books, see them 
 
 - **Shelf:** covers made from the first page, a progress bar on each book, filters for Reading, Not started, Finished and Starred, and search.
 - **Reader:** page by page with zoom, page jump, arrow keys and swipe on a phone, bookmarks, and your place saved automatically. Text books scroll and save your spot as a percentage.
+- **Classics:** 23 public-domain books (Sherlock Holmes, Pride and Prejudice, Agatha Christie, Dracula and more) on wooden shelves with drawn covers. Tap one to download it from Project Gutenberg onto your device.
 - **Find free books:** links to Project Gutenberg, Open Library and Standard Ebooks (public domain or openly licensed only), plus a Project Gutenberg search. Download a book there, then add it to your shelf.
 - **Your books stay on your device.** They are stored in your browser and never uploaded. Press and hold a cover (or right-click) to rename or remove a book.
 
