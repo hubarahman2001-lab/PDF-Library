@@ -38,6 +38,8 @@ button,input,select{font:inherit;color:inherit}
 .rt{display:flex;gap:1px;margin-top:3px}
 #view.pgm{overflow:hidden;align-items:flex-start}#txt.pg{padding:0;margin:0 auto;max-width:none;overflow:hidden}
 #view.pdfscroll{align-items:flex-start}#pdfs{margin:0 auto}.pgph{background:#fff;margin:0 0 14px;box-shadow:0 6px 30px rgba(0,0,0,.5)}.pgph canvas{display:block;width:100%;height:100%}
+/* tool-book animation tip: press scale 0.97 (individual property, safe with any transform) */
+button:not(:disabled):active{scale:.97;transition:scale .12s cubic-bezier(.32,.72,0,1)}
 </style>
 </head>
 <body>
