@@ -9,3 +9,5 @@
 - Flying pages now show real text from the book (drop cap, justified, page numbers); falls back to lines for PDFs.
 
 - Reader: paper-page look (edges, shadow, page number) and page-turn swing for text and PDFs in Pages mode. PDF view not checked here (PDF engine cannot load in my sandbox).
+
+- Reader now plays a soft paper page-turn sound when the page flips (not in reduced-motion). Test: open a book and press next page.

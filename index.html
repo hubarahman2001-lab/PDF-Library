@@ -422,8 +422,10 @@ async function rend(d,W){const p=await R.doc.getPage(+d.dataset.n),v0=p.getViewp
 $('#mode').onclick=()=>{MODE=MODE==='page'?'scroll':'page';try{localStorage.setItem('pl-mode',MODE);}catch(e){}applyMode();toast(MODE==='page'?'Page turning':'Scrolling');};
 
 // page turn: the page you leave lifts and swings away like a real leaf
+let _ac=null;function pageSnd(){try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();const A=_ac,n=Math.floor(A.sampleRate*.34),b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++){const u=i/n;d[i]=(Math.random()*2-1)*Math.sin(Math.PI*Math.pow(u,.6))*(.5+.5*Math.sin(u*60))}
+  const src=A.createBufferSource();src.buffer=b;const f=A.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(1800,A.currentTime);f.frequency.exponentialRampToValueAtTime(5200,A.currentTime+.3);f.Q.value=.7;const g=A.createGain();g.gain.value=.22;src.connect(f);f.connect(g);g.connect(A.destination);src.start();}catch(e){}}
 function turn(dir){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches||MODE!=='page'||!R.b)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||MODE!=='page'||!R.b)return;pageSnd();
   const sh=$('#sheet'),r=sh.getBoundingClientRect();if(!r.width)return;
   const w=document.createElement('div');w.className='leafw';const lf=document.createElement('div');lf.className='leaf';
   Object.assign(lf.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',transformOrigin:dir>0?'left center':'right center'});
