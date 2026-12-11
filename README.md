@@ -31,3 +31,6 @@ Hover a book to see its author, year, a short plain-words story summary and your
 - Covers tilt toward the pointer and catch a moving light patch; books drop onto the shelf when it loads; a lamp glow breathes and dust drifts in the light.
 - Click a book: it lifts off, flies to the middle, the cover swings open onto a title page (real title, author, year), pages riffle over with shading, a sparkle burst, then it opens up to fill the screen and the reader appears.
 - The grey "Text" tag was removed from shelf books. Reduced-motion setting skips all of this.
+
+## Reading like a real book
+Books now open as a sheet of cream paper on a dark wooden desk, with a stack of page edges, justified book type and a page number. Turning a page lifts the page and swings it away. Works for text books and PDFs in "Pages" mode; "Scroll" mode is unchanged.

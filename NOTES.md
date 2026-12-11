@@ -7,3 +7,5 @@
 - Page riffle: 14 curling leaves with skew, lift, shading, page numbers and wind streaks.
 
 - Flying pages now show real text from the book (drop cap, justified, page numbers); falls back to lines for PDFs.
+
+- Reader: paper-page look (edges, shadow, page number) and page-turn swing for text and PDFs in Pages mode. PDF view not checked here (PDF engine cannot load in my sandbox).

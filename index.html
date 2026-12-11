@@ -27,7 +27,7 @@ button,input,select{font:inherit;color:inherit}
 #bms textarea{width:100%;min-height:84px;resize:vertical;border:1.5px solid var(--line);border-radius:6px;padding:8px;font:400 15px Barlow,sans-serif;background:#fff;color:var(--ink)}
 #bms .addbm{background:var(--brass);color:#fff;font-weight:600;text-align:center}@media (hover:hover) and (pointer:fine){#bms .addbm:hover{background:var(--brass2)}}
 #bms .bmr{display:grid;grid-template-columns:96px 1fr 30px;gap:6px;align-items:center;margin-top:6px}#bms .bmr input{border:1.5px solid var(--line);border-radius:6px;padding:6px 8px;font:400 14px Barlow,sans-serif;min-width:0}#bms .bmr button{padding:6px}#bms .bmx{width:auto;display:grid;place-items:center}
-#view.pgm{overflow:hidden;align-items:flex-start}#txt.pg{padding:0;margin:0 auto;max-width:none;overflow:hidden}
+#view.pgm{overflow:hidden}#txt.pg{padding:0;margin:0 auto;max-width:none;overflow:hidden}
 #view.pdfscroll{align-items:flex-start}#pdfs{margin:0 auto}.pgph{background:#fff;margin:0 0 14px;box-shadow:0 6px 30px rgba(0,0,0,.5)}.pgph canvas{display:block;width:100%;height:100%}
 /* tool-book animation tip: press scale 0.97 (individual property, safe with any transform) */
 button:not(:disabled):active{scale:.97;transition:scale .12s cubic-bezier(.32,.72,0,1)}
@@ -108,7 +108,19 @@ main{padding:22px clamp(16px,4vw,44px) 60px}
 #rtitle{font:400 20px Inst,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:80px}
 #pn{width:56px;padding:6px;border-radius:6px;border:1px solid #555;background:#111826;color:#fff;text-align:center}
 #view{flex:1;overflow:auto;display:flex;justify-content:center;padding:16px;-webkit-overflow-scrolling:touch}
-#cnv{display:block;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.5);height:max-content}
+#cnv{display:block;background:#fff;height:max-content}
+#sheet{position:relative;margin:auto;height:max-content;max-width:100%}#pgno{display:none}
+/* page mode: a real sheet of paper with a stack of page edges and a page number */
+#view.pgm,#view.pgpdf{background:radial-gradient(70% 60% at 50% 40%,#4a3322,#241710 80%);align-items:center}
+#view.pgm #sheet,#view.pgpdf #sheet{background:linear-gradient(90deg,#e9dcb9,#f8f0d9 6%,#f7eed6 94%,#eadfbd);border-radius:3px 8px 8px 3px;box-shadow:0 22px 40px rgba(0,0,0,.55),inset 14px 0 18px -10px rgba(60,35,10,.35),7px 0 0 -1px #e6d8b2,8px 0 0 -1px #b9a679,11px 0 0 -2px #e6d8b2,12px 0 0 -2px #b9a679,15px 0 0 -3px #d8c898,17px 3px 0 -3px #8d7a50}
+#view.pgm #sheet{padding:34px 40px 46px 46px}
+#view.pgpdf #sheet{padding:0 0 0 0}#view.pgpdf #cnv{border-radius:3px 8px 8px 3px}
+#view.pgm #pgno,#view.pgpdf #pgno{display:block;position:absolute;left:0;right:0;bottom:14px;text-align:center;font:600 12px Fraunces,Georgia,serif;color:#8a7648;pointer-events:none}
+#view.pgpdf #pgno{display:none}
+#view.pgm #txt.pg{background:none;height:auto;margin-top:0;border-radius:0}#view.pgm #txt{color:#2c2217;font:400 18px/1.6 Fraunces,Georgia,serif;text-align:justify;hyphens:auto}
+.leaf{backface-visibility:hidden;position:fixed;z-index:80;pointer-events:none;transform-style:preserve-3d;overflow:hidden;border-radius:3px 8px 8px 3px;background:linear-gradient(90deg,#e9dcb9,#f8f0d9 6%,#f7eed6 94%)}
+.leaf *{pointer-events:none}.leaf .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,20,5,.0),rgba(40,20,5,.5));opacity:0}
+.leafw{position:fixed;inset:0;z-index:80;perspective:1800px;pointer-events:none}
 #txt{max-width:680px;margin:0 auto;white-space:pre-wrap;font:400 19px/1.65 Inst,Georgia,serif;color:#e8e6df;padding:10px 6px 80px;display:none}
 #txt.on{display:block}
 #bms{position:absolute;right:10px;top:58px;background:var(--card);color:var(--ink);border-radius:8px;padding:10px;min-width:180px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
@@ -171,7 +183,7 @@ button.chip{min-height:44px;}
     <button class="ib" id="bm" aria-label="Bookmarks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button>
   </div>
   <div id="bms"></div>
-  <div id="view"><canvas id="cnv"></canvas><div id="txt"></div></div>
+  <div id="view"><div id="sheet"><canvas id="cnv"></canvas><div id="txt"></div><b id="pgno"></b></div></div>
 </div>
 <div id="toast" role="status"></div>
 <script src="vendor/pdf.min.js"></script>
@@ -389,16 +401,17 @@ const curPage=()=>R.b&&R.b.type==='txt'?R.tp+1:R.page;
 function applyMode(){
   const B=R.b;if(!B)return;$('#mode').textContent=MODE==='page'?'Pages':'Scroll';$('#mode').setAttribute('aria-label',MODE==='page'?'Page turning on. Switch to scrolling':'Scrolling on. Switch to page turning');
   if(B.type==='txt'){
-    const pm=MODE==='page';txt.classList.toggle('pg',pm);view.classList.toggle('pgm',pm);
+    const pm=MODE==='page';txt.classList.toggle('pg',pm);view.classList.toggle('pgm',pm);view.classList.remove('pgpdf');
     ['#pn','#prev','#next','#of'].forEach(q=>$(q).style.display=pm?'':'none');
-    if(pm){const W=Math.min(680,view.clientWidth-32),H=view.clientHeight-32,G=48;txt.style.cssText='width:'+W+'px;height:'+H+'px;column-width:'+W+'px;column-gap:'+G+'px';R.tw=W+G;R.tn=Math.max(1,Math.round((txt.scrollWidth+G)/R.tw));R.tp=Math.min(R.tn-1,Math.round((B.pct||0)/100*(R.tn-1)));showTxt(false);}
+    if(pm){const W=Math.min(640,view.clientWidth-32-86-18),H=view.clientHeight-32-80-8,G=48;txt.style.cssText='width:'+W+'px;height:'+H+'px;column-width:'+W+'px;column-gap:'+G+'px';R.tw=W+G;R.tn=Math.max(1,Math.round((txt.scrollWidth+G)/R.tw));R.tp=Math.min(R.tn-1,Math.round((B.pct||0)/100*(R.tn-1)));showTxt(false);}
     else{txt.style.cssText='';view.scrollTop=(B.pct||0)/100*(view.scrollHeight-view.clientHeight);}
   }else if(R.doc){
-    const sm=MODE==='scroll',old=$('#pdfs');if(old)old.remove();view.classList.toggle('pdfscroll',sm);cnv.style.display=sm?'none':'block';
+    const sm=MODE==='scroll',old=$('#pdfs');if(old)old.remove();view.classList.toggle('pdfscroll',sm);view.classList.toggle('pgpdf',!sm);view.classList.remove('pgm');cnv.style.display=sm?'none':'block';
     if(sm)buildScroll();else go(R.page);
   }
 }
-function showTxt(anim){txt.style.scrollBehavior=anim?'smooth':'auto';txt.scrollLeft=R.tp*R.tw;$('#pn').value=R.tp+1;$('#pn').max=R.tn;$('#of').textContent='/ '+R.tn;R.b.pct=R.tn>1?Math.round(R.tp/(R.tn-1)*100):0;clearTimeout(showTxt.t);showTxt.t=setTimeout(()=>putBook(R.b),500);}
+function setNo(n,t){const e=$('#pgno');if(e)e.textContent=n+(t?'  of  '+t:'');}
+function showTxt(anim){setNo(R.tp+1,R.tn);txt.style.scrollBehavior=anim?'smooth':'auto';txt.scrollLeft=R.tp*R.tw;$('#pn').value=R.tp+1;$('#pn').max=R.tn;$('#of').textContent='/ '+R.tn;R.b.pct=R.tn>1?Math.round(R.tp/(R.tn-1)*100):0;clearTimeout(showTxt.t);showTxt.t=setTimeout(()=>putBook(R.b),500);}
 async function buildScroll(){
   const doc=R.doc,p1=await doc.getPage(1),v0=p1.getViewport({scale:1}),W=(view.clientWidth-32)*(R.zoom||1),H=W*v0.height/v0.width,c=document.createElement('div');c.id='pdfs';c.style.width=W+'px';R.ph=H+14;view.appendChild(c);
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.firstChild){io.unobserve(e.target);rend(e.target,W);}}),{root:view,rootMargin:'700px'});
@@ -407,10 +420,25 @@ async function buildScroll(){
 }
 async function rend(d,W){const p=await R.doc.getPage(+d.dataset.n),v0=p.getViewport({scale:1}),dpr=Math.min(2,devicePixelRatio||1),v=p.getViewport({scale:W/v0.width*dpr}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;d.style.height=(v0.height*W/v0.width)+'px';d.appendChild(c);await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;}
 $('#mode').onclick=()=>{MODE=MODE==='page'?'scroll':'page';try{localStorage.setItem('pl-mode',MODE);}catch(e){}applyMode();toast(MODE==='page'?'Page turning':'Scrolling');};
+
+// page turn: the page you leave lifts and swings away like a real leaf
+function turn(dir){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||MODE!=='page'||!R.b)return;
+  const sh=$('#sheet'),r=sh.getBoundingClientRect();if(!r.width)return;
+  const w=document.createElement('div');w.className='leafw';const lf=document.createElement('div');lf.className='leaf';
+  Object.assign(lf.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',transformOrigin:dir>0?'left center':'right center'});
+  if(R.b.type==='txt'){const c=sh.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.style.margin='0';c.style.boxShadow='none';c.style.background='none';const t=c.querySelector('div'),cs=getComputedStyle(txt);if(t){Object.assign(t.style,{overflow:'hidden',font:cs.font,color:cs.color,textAlign:'justify',whiteSpace:'pre-wrap',hyphens:'auto',display:'block',padding:'0',margin:'0'});t.scrollLeft=txt.scrollLeft;}lf.appendChild(c);requestAnimationFrame(()=>{const t2=lf.querySelector('div');if(t2)t2.scrollLeft=txt.scrollLeft;});}
+  else{const im=new Image();im.src=cnv.toDataURL('image/jpeg',.7);im.style.cssText='display:block;width:100%;height:100%';lf.appendChild(im);}
+  const shd=document.createElement('i');shd.className='sh';lf.appendChild(shd);w.appendChild(lf);document.body.appendChild(w);
+  const a=dir>0?-1:1;
+  lf.animate([{transform:'rotateY(0) skewY(0)',opacity:1},{transform:'rotateY('+a*40+'deg) skewY('+(-a*2)+'deg) translateZ(30px)',opacity:1,offset:.35},{transform:'rotateY('+a*100+'deg) skewY('+(a*1.5)+'deg) translateZ(10px)',opacity:.92,offset:.8},{transform:'rotateY('+a*150+'deg)',opacity:0,offset:1}],{duration:520,easing:'cubic-bezier(.4,.05,.3,1)',fill:'forwards'}).onfinish=()=>w.remove();
+  shd.animate([{opacity:0},{opacity:.9,offset:.6},{opacity:0}],{duration:520});
+  sh.animate([{transform:'translateX(0)'},{transform:'translateX('+(-a*4)+'px)',offset:.4},{transform:'translateX(0)'}],{duration:520});
+}
 function go(n){
-  if(R.b&&R.b.type==='txt'){if(MODE==='page'){R.tp=Math.max(0,Math.min(R.tn-1,(n|0)-1));showTxt(true);}return;}
+  if(R.b&&R.b.type==='txt'){if(MODE==='page'){const np=Math.max(0,Math.min(R.tn-1,(n|0)-1));if(np!==R.tp)turn(np>R.tp?1:-1);R.tp=np;showTxt(false);}return;}
   if(R.doc&&MODE==='scroll'&&$('#pdfs')){n=Math.max(1,Math.min(R.doc.numPages,n|0||1));R.page=R.b.page=n;$('#pn').value=n;{const k=$('#pdfs').children[n-1];view.scrollTo({top:k?k.offsetTop:0,behavior:'smooth'});}clearTimeout(go.t);go.t=setTimeout(()=>putBook(R.b),400);return;}
-  if(!R.doc)return;n=Math.max(1,Math.min(R.doc.numPages,n|0||1));R.page=n;R.b.page=n;R.b.pages=R.doc.numPages;
+  if(!R.doc)return;n=Math.max(1,Math.min(R.doc.numPages,n|0||1));if(n!==R.page&&R.rt>0&&MODE==='page')turn(n>R.page?1:-1);R.page=n;R.b.page=n;R.b.pages=R.doc.numPages;
   $('#pn').value=n;$('#pn').max=R.doc.numPages;$('#of').textContent='/ '+R.doc.numPages;view.scrollTop=0;draw();
   clearTimeout(go.t);go.t=setTimeout(()=>putBook(R.b),400);
 }
