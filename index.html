@@ -205,6 +205,32 @@ const status=b=>pct(b)>=98?'done':(b.opened&&pct(b)>0)?'reading':'unread';
 const STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
 const SPINES=['#223a5e','#5b2a3c','#2e5a4a','#6a4a1e','#3b3566','#7a3b2a'];
 
+// ---------- starter library: public-domain books that ship inside this app (no links, no downloads from other sites) ----------
+const CLASSICS=[["Pride and Prejudice","Jane Austen",1342],["Alice's Adventures in Wonderland","Lewis Carroll",11],["Frankenstein","Mary Shelley",84],["Dracula","Bram Stoker",345],["Sherlock Holmes: The Adventures","Arthur Conan Doyle",1661],["Peter Pan","J. M. Barrie",16],["The Picture of Dorian Gray","Oscar Wilde",174],["Treasure Island","Robert Louis Stevenson",120],["Jane Eyre","Charlotte Brontë",1260],["Little Women","Louisa May Alcott",514],["The Jungle Book","Rudyard Kipling",236],["A Tale of Two Cities","Charles Dickens",98],["Great Expectations","Charles Dickens",1400],["Emma","Jane Austen",158],["Wuthering Heights","Emily Brontë",768],["The Wonderful Wizard of Oz","L. Frank Baum",55],["The Hound of the Baskervilles","Arthur Conan Doyle",2852],["A Study in Scarlet","Arthur Conan Doyle",244],["The Mysterious Affair at Styles","Agatha Christie",863]];
+const PAL=[['#1d3557','#e9c46a'],['#5b2a3c','#f1d7a8'],['#2e5a4a','#f2e8c9'],['#6a4a1e','#f4e3b5'],['#3b3566','#f0e6ff'],['#7a3b2a','#ffe8c2'],['#14213d','#fca311'],['#3d405b','#f4f1de']];
+function wrapT(c,t,w){const ws=t.split(' '),L=[];let l='';ws.forEach(x=>{const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){L.push(l);l=x;}else l=n;});L.push(l);return L;}
+async function mkCover(title,author,k){
+  try{await document.fonts.load('400 40px Inst');await document.fonts.load('600 20px Barlow');}catch(e){}
+  const c=document.createElement('canvas');c.width=300;c.height=400;const x=c.getContext('2d'),[bg,fg]=PAL[k%PAL.length];
+  x.fillStyle=bg;x.fillRect(0,0,300,400);x.strokeStyle=fg;x.lineWidth=2;x.strokeRect(26,22,258,356);x.lineWidth=1;x.strokeRect(33,29,244,342);
+  x.fillStyle=fg;x.textAlign='center';let fs=40,L;do{x.font='400 '+fs+'px Inst,serif';L=wrapT(x,title,210);fs-=2;}while((L.length>4||L.length*fs*1.05>170)&&fs>20);
+  const lh=fs*1.12;let y=96;L.forEach(t=>{x.fillText(t,155,y);y+=lh;});
+  x.save();x.translate(155,y+16);x.lineWidth=2;x.beginPath();x.moveTo(-50,0);x.lineTo(-12,0);x.moveTo(12,0);x.lineTo(50,0);x.stroke();x.rotate(Math.PI/4);const o=k%3;
+  if(o===0)x.strokeRect(-5,-5,10,10);else if(o===1){x.beginPath();x.arc(0,0,6,0,7);x.stroke();}else{x.fillRect(-4,-4,8,8);}x.restore();
+  x.font='600 17px Barlow,sans-serif';x.globalAlpha=.9;x.fillText(author.toUpperCase().split('').join(String.fromCharCode(8202)),155,342);
+  return c.toDataURL('image/jpeg',.85);
+}
+const gone=()=>{try{return JSON.parse(localStorage.getItem('pl-gone')||'[]');}catch(e){return[];}};
+async function seed(){
+  const g=gone(),have=new Set(books.map(b=>b.classic));
+  for(let i=0;i<CLASSICS.length;i++){const [title,author,id]=CLASSICS[i];if(have.has(id)||g.includes(id))continue;
+    const b={id:'c'+id,classic:id,title,author,type:'txt',size:0,added:Date.now()-i,opened:0,page:1,pages:100,star:false,bms:[],cover:await mkCover(title,author,i)};
+    await putBook(b);books.push(b);}
+}
+async function fileFor(b){
+  let f=await getFile(b.id);if(f||!b.classic)return f;
+  try{const r=await fetch('books/'+b.classic+'.txt');if(!r.ok)return null;f=await r.blob();await tx('files','readwrite',t=>{t.objectStore('files').put(f,b.id);});return f;}catch(e){return null;}
+}
 const TITLES={all:'My Shelves',reading:'Continue reading',unread:'Not started',star:'Starred',done:'Finished'};
 function bookCell(b,i){
   const d=document.createElement('div');d.className='cell';d.style.setProperty('--i',i);
@@ -232,7 +258,7 @@ function render(){
 function manage(b){
   const n=prompt('Rename this book. Leave empty and press OK to remove it from the library.',b.title);
   if(n===null)return;
-  if(!n.trim()){if(confirm('Remove "'+b.title+'" from the library?')){tx(['books','files'],'readwrite',t=>{t.objectStore('books').delete(b.id);t.objectStore('files').delete(b.id);}).then(()=>{books=books.filter(x=>x!==b);render();});}return;}
+  if(!n.trim()){if(confirm('Remove "'+b.title+'" from the library?')){tx(['books','files'],'readwrite',t=>{t.objectStore('books').delete(b.id);t.objectStore('files').delete(b.id);}).then(()=>{if(b.classic){try{localStorage.setItem('pl-gone',JSON.stringify(gone().concat(b.classic)));}catch(e){}}books=books.filter(x=>x!==b);render();});}return;}
   b.title=n.trim();putBook(b);render();
 }
 let pressT=0;
@@ -243,7 +269,7 @@ $('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();render();};
 const R={b:null,doc:null,page:1,zoom:0,rt:0,txtFn:null};
 const cnv=$('#cnv'),view=$('#view'),txt=$('#txt');
 async function openBook(b){
-  const f=await getFile(b.id);if(!f){toast('This book file is missing');return;}
+  const f=await fileFor(b);if(!f){toast('This book could not be loaded');return;}
   R.b=b;b.opened=Date.now();$('#rd').classList.add('on');$('#rtitle').textContent=b.title;document.body.style.overflow='hidden';
   if(b.type==='pdf'){
     cnv.style.display='block';txt.classList.remove('on');
@@ -327,7 +353,7 @@ function notebook(){
 }
 $('#bm').onclick=()=>{const p=$('#bms');if(!R.b)return;p.classList.toggle('on');if(p.classList.contains('on'))notebook();};
 // ---------- start ----------
-(async()=>{try{db=await idb();books=await allBooks();}catch(e){toast('This browser cannot save books here');}tabsUI();render();})();
+(async()=>{try{db=await idb();books=await allBooks();}catch(e){toast('This browser cannot save books here');}await seed();tabsUI();render();})();
 window.__pl={addMany,get books(){return books;}};
 })();
 </script>

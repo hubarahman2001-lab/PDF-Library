@@ -4,7 +4,7 @@
 
 More of my work → [hubarahman2001-lab.github.io/portfolio](https://hubarahman2001-lab.github.io/portfolio/)
 
-A personal bookshelf in the browser. Nothing here links out to other websites. Add your own PDFs and text books, see them as covers, read them in a clean reader and pick up where you left off.
+A personal bookshelf in the browser. Nothing here links out to other websites. It opens already stocked with 19 public-domain classics that ship inside the app (Pride and Prejudice, Frankenstein, Dracula, Sherlock Holmes, Jane Eyre and more; texts from Project Gutenberg, public domain). Remove any you do not want: press and hold a cover. Add your own PDFs and text books, see them as covers, read them in a clean reader and pick up where you left off.
 
 - **The Bookshelf:** a dark walnut shelf with brass plaques (Continue reading, Not started, Finished). Covers stand on the boards with a page or progress tag, a brass ribbon marks starred books, and a bottom bar filters My Shelves, Reading, Not started, Starred and Finished. Search is in the top bar.
 - **Reader:** page by page with zoom, page jump, arrow keys and swipe on a phone, bookmarks, and your place saved automatically. Text books scroll and save your spot as a percentage.
