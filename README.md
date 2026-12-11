@@ -26,3 +26,8 @@ Eleven of the classics use the illustrated covers from Project Gutenberg's "Reco
 
 ## Hover cards and opening
 Hover a book to see its author, year, a short plain-words story summary and your reading progress. Click a book and it lifts off the shelf, flies to the middle, swings open with the pages fanning, then the reader opens.
+
+## Shelf and opening animation
+- Covers tilt toward the pointer and catch a moving light patch; books drop onto the shelf when it loads; a lamp glow breathes and dust drifts in the light.
+- Click a book: it lifts off, flies to the middle, the cover swings open onto a title page (real title, author, year), pages riffle over with shading, a sparkle burst, then it opens up to fill the screen and the reader appears.
+- The grey "Text" tag was removed from shelf books. Reduced-motion setting skips all of this.
