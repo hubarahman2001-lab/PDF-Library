@@ -119,6 +119,16 @@ main{padding:22px clamp(16px,4vw,44px) 60px}
 #add{min-height:44px;}
 button.chip{min-height:44px;}
 #add2{min-height:44px;}
+#tip{position:fixed;left:0;top:0;z-index:60;padding:14px 16px 12px;border-radius:16px 6px 16px 6px;background:linear-gradient(180deg,#3a2110,#24130a);border:1.5px solid #d9a441;color:#f3e2bd;box-shadow:0 14px 30px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .16s ease-out}
+#tip.on{opacity:1}#tip h4{margin:0 0 2px;font:700 18px/1.2 Fraunces,Georgia,serif;color:#ffe3a1}#tip p{margin:0}
+#tip .au{font:600 14px Barlow,sans-serif;color:#f3c35b}#tip .mt{font:500 12px Barlow,sans-serif;color:#c9ad7c;margin-top:2px}#tip .bd{font:400 14px/1.45 Barlow,sans-serif;margin:8px 0 6px}
+#tip .pb{height:5px;border-radius:3px;background:rgba(255,255,255,.14);margin:6px 0 2px}#tip .pb i{display:block;height:100%;border-radius:3px;background:#d9a441}#tip .cr{font:500 12px Barlow,sans-serif;color:#a8916a;margin-top:6px}
+.fly{position:fixed;inset:0;z-index:70;background:rgba(20,10,4,.55);perspective:1400px;animation:flybg .3s ease-out both}@keyframes flybg{from{opacity:0}to{opacity:1}}
+.fbk{position:fixed;transform-origin:0 0;transform-style:preserve-3d;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.fcov,.fpages i{position:absolute;inset:0;transform-origin:left center}
+.fcov{z-index:6;transform-style:preserve-3d}.fo,.fin{position:absolute;inset:0;border-radius:3px 9px 9px 3px;overflow:hidden;backface-visibility:hidden}.fo{background:#3a2a4a}.fin{transform:rotateY(180deg);background:repeating-linear-gradient(135deg,#7a4a2a 0 6px,#6b3f22 6px 12px);box-shadow:inset -10px 0 16px rgba(0,0,0,.35)}.fcov img,.fcov .ph{width:100%;height:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;text-align:center;font:700 20px Fraunces,Georgia,serif;color:#fff;padding:12px;box-sizing:border-box}
+.fpages{position:absolute;inset:3px 2px 3px 0;border-radius:2px 7px 7px 2px;background:#f6ecd2;box-shadow:inset 6px 0 10px rgba(0,0,0,.18)}
+.fpages i{background:repeating-linear-gradient(#f9f1db 0 17px,#e7d9b6 17px 18px);border-radius:2px 7px 7px 2px;box-shadow:inset 8px 0 12px rgba(0,0,0,.12)}.fpages i:nth-child(1){z-index:5}.fpages i:nth-child(2){z-index:4}.fpages i:nth-child(3){z-index:3}.fpages i:nth-child(4){z-index:2}
 </style>
 <header>
   <div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9c-3-2.4-7-3-11-1.6v17c4-1.4 8-.8 11 1.6 3-2.4 7-3 11-1.6v-17C23 6 19 6.6 16 9zM16 9v17"/></svg><h1>The Bookshelf</h1></div>
@@ -209,6 +219,26 @@ const SPINES=['#223a5e','#5b2a3c','#2e5a4a','#6a4a1e','#3b3566','#7a3b2a'];
 const CLASSICS=[["Pride and Prejudice","Jane Austen",1342],["Alice's Adventures in Wonderland","Lewis Carroll",11],["Frankenstein","Mary Shelley",84],["Dracula","Bram Stoker",345],["Sherlock Holmes: The Adventures","Arthur Conan Doyle",1661],["Peter Pan","J. M. Barrie",16],["The Picture of Dorian Gray","Oscar Wilde",174],["Treasure Island","Robert Louis Stevenson",120],["Jane Eyre","Charlotte Brontë",1260],["Little Women","Louisa May Alcott",514],["The Jungle Book","Rudyard Kipling",236],["A Tale of Two Cities","Charles Dickens",98],["Great Expectations","Charles Dickens",1400],["Emma","Jane Austen",158],["Wuthering Heights","Emily Brontë",768],["The Wonderful Wizard of Oz","L. Frank Baum",55],["The Hound of the Baskervilles","Arthur Conan Doyle",2852],["A Study in Scarlet","Arthur Conan Doyle",244],["The Mysterious Affair at Styles","Agatha Christie",863]];
 const PAL=[['#1d3557','#e9c46a'],['#5b2a3c','#f1d7a8'],['#2e5a4a','#f2e8c9'],['#6a4a1e','#f4e3b5'],['#3b3566','#f0e6ff'],['#7a3b2a','#ffe8c2'],['#14213d','#fca311'],['#3d405b','#f4f1de']];
 function wrapT(c,t,w){const ws=t.split(' '),L=[];let l='';ws.forEach(x=>{const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){L.push(l);l=x;}else l=n;});L.push(l);return L;}
+const COVERS={1342:'Tim Daniel',84:'Luis Prado',345:'Steve St. Pierre',1661:'Maria Papaefstathiou',174:'Maelle Doliveux',1260:'Ed Gaither, Modern Electrographic',514:'Lia Marcoux',236:'Jeff Walters',98:'Alexis Lampley',1400:'Grace Kennedy',55:'David Hays'};
+const INFO={1342:['1813','Romance',"Elizabeth Bennet and the proud Mr Darcy misjudge each other, then learn to look past first impressions, money and embarrassing relatives."],
+11:['1865','Fantasy',"Bored Alice follows a rabbit in a waistcoat down a hole and lands in a nonsense world of mad tea parties, playing cards and a furious queen."],
+84:['1818','Gothic science fiction',"A young scientist builds a living creature from dead parts, then runs away from it. The lonely creature comes looking for its maker."],
+345:['1897','Gothic horror',"Told through diaries and letters, a group of friends hunts the Transylvanian count who is slipping into England to feed."],
+1661:['1892','Detective stories',"Twelve short cases in which Sherlock Holmes and Dr Watson solve strange puzzles from the smallest clues."],
+16:['1911','Adventure',"Three children fly to Neverland with a boy who will not grow up, and have to outwit the pirates of Captain Hook."],
+174:['1890','Gothic',"A beautiful young man wishes his portrait would grow old instead of him. His secret cruelty shows only in the painting."],
+120:['1883','Adventure',"Young Jim Hawkins finds a pirate's map and sails for buried gold alongside a friendly one-legged cook who is not what he seems."],
+1260:['1847','Gothic romance',"An orphaned governess falls for her moody employer at Thornfield Hall and finds out what is hidden in the attic."],
+514:['1868','Family story',"Four sisters grow up in New England during the Civil War, each chasing a dream. Jo wants to be a writer."],
+236:['1894','Adventure',"Mowgli, a boy raised by wolves, learns the law of the jungle from Baloo and Bagheera and faces the tiger Shere Khan."],
+98:['1859','Historical',"In London and Paris during the French Revolution, a wasted lawyer makes a huge sacrifice for the woman he loves."],
+1400:['1861','Coming of age',"Orphan Pip is secretly given money to become a gentleman, and slowly learns where it really came from."],
+158:['1815','Comedy of manners',"Clever, rich Emma plays matchmaker for her friends and misreads everyone, including her own heart."],
+768:['1847','Gothic romance',"On the Yorkshire moors, the wild bond between Heathcliff and Catherine turns into a revenge that lasts two generations."],
+55:['1900','Fantasy',"A cyclone carries Dorothy to Oz. She follows the yellow brick road to ask the Wizard to send her home."],
+2852:['1902','Detective story',"Holmes and Watson investigate a family curse and a giant ghostly hound on the foggy moors of Devon."],
+244:['1887','Detective story',"The first Holmes story: Watson meets Holmes, and together they crack a murder with a single word scrawled on the wall."],
+863:['1920','Detective story',"Agatha Christie's first novel: the Belgian detective Poirot looks into a poisoning at a country house during the First World War."]};
 async function mkCover(title,author,k){
   try{await document.fonts.load('400 40px Inst');await document.fonts.load('600 20px Barlow');}catch(e){}
   const c=document.createElement('canvas');c.width=300;c.height=400;const x=c.getContext('2d'),[bg,fg]=PAL[k%PAL.length];
@@ -224,7 +254,7 @@ const gone=()=>{try{return JSON.parse(localStorage.getItem('pl-gone')||'[]');}ca
 async function seed(){
   const g=gone(),have=new Set(books.map(b=>b.classic));
   for(let i=0;i<CLASSICS.length;i++){const [title,author,id]=CLASSICS[i];if(have.has(id)||g.includes(id))continue;
-    const b={id:'c'+id,classic:id,title,author,type:'txt',size:0,added:Date.now()-i,opened:0,page:1,pages:100,star:false,bms:[],cover:await mkCover(title,author,i)};
+    const b={id:'c'+id,classic:id,title,author,type:'txt',size:0,added:Date.now()-i,opened:0,page:1,pages:100,star:false,bms:[],cover:COVERS[id]?'covers/'+id+'.jpg':await mkCover(title,author,i)};
     await putBook(b);books.push(b);}
 }
 async function fileFor(b){
@@ -238,10 +268,42 @@ function bookCell(b,i){
   const tag=pct(b)>=98?'Finished':b.type==='pdf'?(b.opened?'Page '+b.page+' of '+b.pages:b.pages+' pages'):(pct(b)?pct(b)+'% read':'Text');
   d.innerHTML='<button class="bk" aria-label="Open '+esc(b.title)+'"><div class="cov">'+c+(b.star?'<i class="rib" aria-hidden="true"></i>':'')+'</div><div class="tag">'+esc(tag)+'</div>'+(b.rate?'<div class="rt" aria-label="Rated '+b.rate+' of 5">'+stars(b.rate,13)+'</div>':'')+'<div class="tt">'+esc(b.title)+'</div></button><button class="star" aria-label="Star '+esc(b.title)+'" aria-pressed="'+b.star+'">'+STAR+'</button>';
   const bk=d.querySelector('.bk');
-  bk.onclick=()=>{bk.classList.add('pull');setTimeout(()=>{bk.classList.remove('pull');openBook(b);},260);};
+  bk.onclick=()=>{hideTip();flyOpen(b,bk);};
+  bk.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showTip(b,bk);});bk.addEventListener('pointerleave',hideTip);bk.addEventListener('focus',()=>showTip(b,bk));bk.addEventListener('blur',hideTip);
   d.querySelector('.star').onclick=e=>{b.star=!b.star;putBook(b);e.currentTarget.setAttribute('aria-pressed',b.star);render();};
   bk.oncontextmenu=e=>{e.preventDefault();manage(b);};
   return d;
+}
+// hover card: who wrote it and what it is about
+const tipEl=document.createElement('div');tipEl.id='tip';tipEl.setAttribute('role','tooltip');document.body.appendChild(tipEl);
+function hideTip(){tipEl.classList.remove('on');}
+function showTip(b,el){
+  const f=b.classic&&INFO[b.classic],a=b.author||(b.type==='pdf'?'PDF document':b.kind==='cbz'?'Comic archive':'Text file');
+  const meta=f?f[0]+' · '+f[1]:(b.type==='pdf'?b.pages+' pages':'Added '+new Date(b.added).toLocaleDateString());
+  const body=f?f[2]:b.type==='pdf'?'Opens where you stopped. Page '+b.page+' of '+b.pages+'.':'Your own book. Right-click it to rename or remove it.';
+  tipEl.innerHTML='<h4>'+esc(b.title)+'</h4><p class="au">'+esc(a)+'</p><p class="mt">'+esc(meta)+'</p><p class="bd">'+esc(body)+'</p>'+(pct(b)?'<div class="pb"><i style="width:'+pct(b)+'%"></i></div><p class="mt">'+pct(b)+'% read</p>':'')+(COVERS[b.classic]?'<p class="cr">Cover art: '+esc(COVERS[b.classic])+'</p>':'');
+  const r=el.getBoundingClientRect(),tw=270;tipEl.style.width=tw+'px';tipEl.classList.add('on');
+  const th=tipEl.offsetHeight;let x=r.left+r.width/2-tw/2,y=r.top-th-12;if(y<8)y=r.bottom+10;
+  x=Math.max(8,Math.min(innerWidth-tw-8,x));y=Math.max(8,Math.min(innerHeight-th-8,y));tipEl.style.transform='translate('+x+'px,'+y+'px)';
+}
+// click: the book lifts off the shelf, flies to the middle, swings open and the pages fan, then the reader opens
+function flyOpen(b,bk){
+  const img=bk.querySelector('.cov img'),cv=bk.querySelector('.cov'),r=cv.getBoundingClientRect();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!r.width){openBook(b);return;}
+  const W2=Math.min(innerWidth*.62,300),H2=W2*1.5,ov=document.createElement('div');ov.className='fly';
+  const ph=cv.querySelector('.ph');
+  ov.innerHTML='<div class="fbk"><div class="fpages"><i></i><i></i><i></i><i></i></div><div class="fcov"><div class="fo">'+(img?'<img alt="" src="'+img.src+'">':'<div class="ph" style="background:'+(ph?ph.style.background:'#3a2a4a')+'">'+esc(b.title)+'</div>')+'</div><div class="fin"></div></div></div>';
+  document.body.appendChild(ov);const fb=ov.firstChild;
+  Object.assign(fb.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px'});
+  cv.style.visibility='hidden';
+  const tx=innerWidth/2-W2*.5-r.left,ty=innerHeight/2-H2/2-r.top,sc=W2/r.width,ease='cubic-bezier(.2,.8,.2,1)';
+  const fly=fb.animate([{transform:'translate(0,0) scale(1) rotateZ(0)'},{transform:'translate(0,-26px) scale(1.12) rotateZ(-3deg)',offset:.25},{transform:'translate('+tx+'px,'+ty+'px) scale('+sc+') rotateZ(0)'}],{duration:620,easing:ease,fill:'forwards'});
+  fly.onfinish=()=>{
+    const fc=fb.querySelector('.fcov');
+    fc.animate([{transform:'rotateY(0)'},{transform:'rotateY(-168deg)'}],{duration:620,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
+    fb.querySelectorAll('.fpages i').forEach((p,i)=>p.animate([{transform:'rotateY(0)',opacity:1},{transform:'rotateY(-165deg)',opacity:1,offset:.85},{transform:'rotateY(-165deg)',opacity:0}],{duration:520,delay:260+i*150,easing:'ease-in-out',fill:'forwards'}));
+    setTimeout(()=>{ov.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'});openBook(b);setTimeout(()=>{ov.remove();cv.style.visibility='';},300);},1000);
+  };
 }
 function shelfSection(name,list){const sec=document.createElement('section');sec.innerHTML='<div class="plq"><span>'+esc(name)+'</span></div><div class="sh"></div>';const sh=sec.querySelector('.sh');list.forEach((b,i)=>sh.appendChild(bookCell(b,i)));return sec;}
 function render(){
@@ -353,7 +415,7 @@ function notebook(){
 }
 $('#bm').onclick=()=>{const p=$('#bms');if(!R.b)return;p.classList.toggle('on');if(p.classList.contains('on'))notebook();};
 // ---------- start ----------
-(async()=>{try{db=await idb();books=await allBooks();}catch(e){toast('This browser cannot save books here');}await seed();tabsUI();render();})();
+(async()=>{try{db=await idb();books=await allBooks();}catch(e){toast('This browser cannot save books here');}await seed();for(const b of books)if(b.classic&&COVERS[b.classic]&&!String(b.cover).startsWith('covers/')){b.cover='covers/'+b.classic+'.jpg';await putBook(b);}tabsUI();render();})();
 window.__pl={addMany,get books(){return books;}};
 })();
 </script>

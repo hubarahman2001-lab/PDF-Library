@@ -20,3 +20,9 @@ Only add books you have the right to read. Clearing your browser data removes th
 
 ## Design resources used
 Checked on 10 Dec 2026 against the free design skills saved in the tool book, read in full: Emil Kowalski's animation review rules (strong ease-out curves, no animation from scale 0, no ease-in on UI, press scale 0.97, reduced motion respected) and Charles' design-principles floors (44px touch targets, 12px minimum text, 16px inputs, hover effects only on real pointers, visible focus, pinch-zoom never locked). Plus the house rules in RULEBOOK.md: drawn SVG icons instead of emoji, self-hosted fonts, its own look.
+
+## Cover art credits
+Eleven of the classics use the illustrated covers from Project Gutenberg's "Recovering the Classics" cover project (via the GITenberg repositories), licensed CC BY-NC 4.0 (free to use with credit, not for commercial use). Artists: Pride and Prejudice, Tim Daniel; Frankenstein, Luis Prado; Dracula, Steve St. Pierre; The Adventures of Sherlock Holmes, Maria Papaefstathiou; The Picture of Dorian Gray, Maelle Doliveux; Jane Eyre, Ed Gaither (Modern Electrographic); Little Women, Lia Marcoux; The Jungle Book, Jeff Walters; A Tale of Two Cities, Alexis Lampley; Great Expectations, Grace Kennedy; The Wonderful Wizard of Oz, David Hays. The other eight classics have covers drawn by the app. Because of the non-commercial licence, remove the covers folder before ever selling this app.
+
+## Hover cards and opening
+Hover a book to see its author, year, a short plain-words story summary and your reading progress. Click a book and it lifts off the shelf, flies to the middle, swings open with the pages fanning, then the reader opens.
