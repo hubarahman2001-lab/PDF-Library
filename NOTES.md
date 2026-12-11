@@ -5,3 +5,5 @@
 - Animation pass: 3D book with page-edge, title page, riffling pages, sparkles, pointer tilt + shine, lamp glow, dust. Test: hover a cover, click a book.
 
 - Page riffle: 14 curling leaves with skew, lift, shading, page numbers and wind streaks.
+
+- Flying pages now show real text from the book (drop cap, justified, page numbers); falls back to lines for PDFs.
