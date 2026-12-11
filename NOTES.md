@@ -3,3 +3,5 @@
 - 11 Dec: real illustrated covers for 11 classics (CC BY-NC 4.0, credited), hover card with author and story blurb, click makes the book fly off the shelf and open before the reader. Test: open the page, hover a book, click it.
 
 - Animation pass: 3D book with page-edge, title page, riffling pages, sparkles, pointer tilt + shine, lamp glow, dust. Test: hover a cover, click a book.
+
+- Page riffle: 14 curling leaves with skew, lift, shading, page numbers and wind streaks.
