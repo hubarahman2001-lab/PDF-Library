@@ -1,6 +1,6 @@
 # PDF Library
 
-**Live → [hubarahman2001-lab.github.io/pdf-library](https://hubarahman2001-lab.github.io/pdf-library/)**
+**Live → [hubarahman2001-lab.github.io/PDF-Library](https://hubarahman2001-lab.github.io/PDF-Library/)**
 
 More of my work → [hubarahman2001-lab.github.io/portfolio](https://hubarahman2001-lab.github.io/portfolio/)
 
