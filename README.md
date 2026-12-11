@@ -4,15 +4,13 @@
 
 More of my work → [hubarahman2001-lab.github.io/portfolio](https://hubarahman2001-lab.github.io/portfolio/)
 
-A personal bookshelf in the browser. Add your own PDFs and text books, see them as covers, read them in a clean reader and pick up where you left off.
+A personal bookshelf in the browser. Nothing here links out to other websites. Add your own PDFs and text books, see them as covers, read them in a clean reader and pick up where you left off.
 
-- **Shelf:** covers made from the first page, a progress bar on each book, filters for Reading, Not started, Finished and Starred, and search.
+- **The Bookshelf:** a dark walnut shelf with brass plaques (Continue reading, Not started, Finished). Covers stand on the boards with a page or progress tag, a brass ribbon marks starred books, and a bottom bar filters My Shelves, Reading, Not started, Starred and Finished. Search is in the top bar.
 - **Reader:** page by page with zoom, page jump, arrow keys and swipe on a phone, bookmarks, and your place saved automatically. Text books scroll and save your spot as a percentage.
-- **Classics:** 23 public-domain books (Sherlock Holmes, Pride and Prejudice, Agatha Christie, Dracula and more) on wooden shelves with drawn covers. Tap one to download it from Project Gutenberg onto your device.
 - **Notes and ratings:** rate each book 1 to 5 stars, write a comment, bookmark pages and add a note to each bookmark. A Continue reading card remembers your last book and place.
 - **Page turning or scrolling:** switch any time with the button in the reader. Pages: arrow keys, swipe or tap the sides. Scroll: pages stack and load as you go.
 - **Comics:** add your own `.cbz` files (a zip of page images). Manga reads as pages; webtoons and manhwa read best in Scroll mode. `.cbr` (rar) is not supported: convert it to `.cbz` first.
-- **Find free books:** links to Project Gutenberg, Open Library and Standard Ebooks (public domain or openly licensed only), plus a Project Gutenberg search. Download a book there, then add it to your shelf.
 - **Your books stay on your device.** They are stored in your browser and never uploaded. Press and hold a cover (or right-click) to rename or remove a book.
 
 Only add books you have the right to read. Clearing your browser data removes the shelf, so keep your original files.

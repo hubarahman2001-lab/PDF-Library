@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="copyright" content="© 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.">
-<title>PDF Library</title>
+<title>The Bookshelf</title>
 <style>
 @font-face{font-family:Inst;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Inst;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-display:swap}
@@ -21,19 +21,12 @@ button,input,select{font:inherit;color:inherit}
 .ib{appearance:none;border:0;background:transparent;cursor:pointer;width:38px;height:38px;border-radius:8px;display:grid;place-items:center;color:inherit}@media (hover:hover) and (pointer:fine){.ib:hover{background:rgba(0,0,0,.08)}}.ib svg{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-#shelf{row-gap:0;column-gap:0}#shelf>div{padding:22px 11px 0;background:linear-gradient(#0000 calc(100% - 20px),#8a5a2b calc(100% - 20px),#a8743a calc(100% - 14px),#6e4620 calc(100% - 14px),#4c2f14 100%);padding-bottom:34px}
-#shelf>div .sub{font:400 12px Barlow,sans-serif}
-.own{position:absolute;right:8px;top:8px;z-index:3;width:28px;height:28px;border-radius:50%;background:#17202fcc;color:#fff;display:grid;place-items:center}.own svg{width:16px;height:16px}
-.get .cov{filter:saturate(.75)}@media (hover:hover) and (pointer:fine){.get:hover .cov{filter:none}}
-.cov .cl{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:6px;text-align:center;font:600 12px Barlow,sans-serif;color:#fff;background:#17202fd9}
 #bms{width:min(340px,calc(100vw - 20px));max-height:calc(100vh - 80px);overflow:auto}
 #bms .nh{font:600 12px Barlow,sans-serif;color:var(--mute);margin:10px 0 5px}#bms .nh:first-child{margin-top:0}
 #bms .rs{display:flex;gap:2px}#bms .rs button{width:auto;padding:4px}
 #bms textarea{width:100%;min-height:84px;resize:vertical;border:1.5px solid var(--line);border-radius:6px;padding:8px;font:400 15px Barlow,sans-serif;background:#fff;color:var(--ink)}
 #bms .addbm{background:var(--brass);color:#fff;font-weight:600;text-align:center}@media (hover:hover) and (pointer:fine){#bms .addbm:hover{background:var(--brass2)}}
 #bms .bmr{display:grid;grid-template-columns:96px 1fr 30px;gap:6px;align-items:center;margin-top:6px}#bms .bmr input{border:1.5px solid var(--line);border-radius:6px;padding:6px 8px;font:400 14px Barlow,sans-serif;min-width:0}#bms .bmr button{padding:6px}#bms .bmx{width:auto;display:grid;place-items:center}
-.cont{display:flex;gap:16px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 22px}.cont .cov{width:54px;flex:none;box-shadow:3px 4px 10px rgba(23,32,47,.25)}.cont .ct{flex:1;min-width:0}.cont .ct b{font:400 22px/1.1 Inst,serif;display:block}.cont .ct .sub{margin-top:3px}
-.rt{display:flex;gap:1px;margin-top:3px}
 #view.pgm{overflow:hidden;align-items:flex-start}#txt.pg{padding:0;margin:0 auto;max-width:none;overflow:hidden}
 #view.pdfscroll{align-items:flex-start}#pdfs{margin:0 auto}.pgph{background:#fff;margin:0 0 14px;box-shadow:0 6px 30px rgba(0,0,0,.5)}.pgph canvas{display:block;width:100%;height:100%}
 /* tool-book animation tip: press scale 0.97 (individual property, safe with any transform) */
@@ -41,6 +34,46 @@ button:not(:disabled):active{scale:.97;transition:scale .12s cubic-bezier(.32,.7
 
 /* no visible scroll bars (scrolling still works) */
 *{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+
+/* ===== walnut bookshelf look ===== */
+:root{--wood:#3b2314;--wood2:#5a3820;--cream:#f3e2bd;--brass:#c79a3b;--brass2:#8a6420}
+html,body{background:#2a170c;color:var(--cream)}
+body{background:
+ radial-gradient(ellipse at 50% -10%,rgba(255,196,110,.22),transparent 55%),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.0) 0 11px,rgba(0,0,0,.09) 11px 12px,rgba(255,200,140,.03) 12px 19px),
+ linear-gradient(#4a2c19,#2a170c);background-attachment:fixed}
+header{margin:max(14px,env(safe-area-inset-top)) clamp(10px,3vw,40px) 0;padding:12px 18px!important;border-radius:14px;background:linear-gradient(#5e3b22,#43271a);box-shadow:inset 0 0 0 2px #c79a3b88,inset 0 0 0 5px #2a170c,inset 0 0 0 6px #c79a3b44,0 12px 30px rgba(0,0,0,.45);flex-wrap:nowrap!important;gap:14px!important}
+.logo{display:flex;align-items:center;gap:12px;color:var(--brass);flex:none}.logo svg{width:38px;height:38px;filter:drop-shadow(0 0 8px rgba(255,190,90,.5))}
+h1{font:italic 400 clamp(26px,4.4vw,40px)/1 Inst,serif!important;color:#f5dfa8;text-shadow:0 2px 0 #1a0d05,0 0 18px rgba(255,190,90,.35);letter-spacing:0!important;white-space:nowrap}
+.srch{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 14px;height:46px;border-radius:12px;background:#2a170c;box-shadow:inset 0 3px 8px rgba(0,0,0,.6),0 0 0 2px #c79a3b66;color:var(--brass)}.srch svg{width:20px;height:20px;flex:none}
+#q{width:100%!important;border:0!important;background:none!important;color:var(--cream);outline:none;font-size:16px;padding:0!important}#q::placeholder{color:#c9b184aa}
+.btn{display:flex;align-items:center;gap:8px;flex:none;color:#2a170c!important;background:linear-gradient(#e6bf63,#c79a3b)!important;box-shadow:0 3px 0 #7a5516,0 6px 14px rgba(0,0,0,.4)!important;border-radius:10px!important;min-height:46px;font-weight:700}.btn svg{width:18px;height:18px}
+.sp{display:none}
+main{padding:26px clamp(10px,3vw,40px) 120px!important}
+section{margin:0 0 34px;border-radius:12px;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 8%,transparent 92%,rgba(0,0,0,.28)),repeating-linear-gradient(90deg,#4b2d1a 0 40px,#4f301c 40px 41px,#46291a 41px 90px);box-shadow:inset 0 14px 30px rgba(0,0,0,.55),inset 0 0 0 3px #2a170c,0 10px 24px rgba(0,0,0,.4);position:relative;padding-top:30px}
+.plq{position:absolute;left:50%;top:-14px;transform:translateX(-50%);z-index:4;min-width:150px;text-align:center;padding:5px 22px;border-radius:8px;background:linear-gradient(#e6bf63,#b9893a);color:#2a170c;font:700 13px/1.2 Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 3px 0 #6d4a14,0 6px 12px rgba(0,0,0,.45),inset 0 0 0 1.5px #fff3;white-space:nowrap}
+.sh{--rh:308px;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));grid-auto-rows:var(--rh);padding:0 14px;background:repeating-linear-gradient(#0000 0 calc(var(--rh) - 22px),#8a5a2b calc(var(--rh) - 22px),#b07c42 calc(var(--rh) - 17px),#6a4220 calc(var(--rh) - 17px),#3b2312 var(--rh));background-origin:content-box;margin-bottom:-1px}
+.cell{position:relative;padding:14px 10px 34px;height:var(--rh);overflow:hidden;animation:slot .6s calc(var(--i)*.06s) cubic-bezier(.2,.9,.3,1.1) backwards}
+@keyframes slot{from{transform:translateY(26px) rotate(2deg);opacity:0}}
+.bk{display:block;width:100%;color:inherit;text-align:center;transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.bk .cov{width:min(100%,128px);margin:0 auto;box-shadow:6px 8px 14px rgba(0,0,0,.55),-1px 0 0 rgba(255,255,255,.1) inset;transform-origin:50% 100%;transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+@media (hover:hover) and (pointer:fine){.bk:hover .cov{transform:translateY(-8px) rotate(-1.5deg)}}
+.bk.pull .cov{transform:translateY(-22px) scale(1.14) rotate(-2deg);transition:transform .26s cubic-bezier(.3,0,.2,1)}
+.rib{position:absolute;left:12px;bottom:-1px;width:14px;height:26px;background:#c79a3b;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);z-index:3}
+.tag{display:inline-block;margin:10px auto 0;max-width:100%;padding:3px 10px;border-radius:6px;background:linear-gradient(#e6bf63,#b9893a);color:#2a170c;font:700 11.5px Barlow,sans-serif;box-shadow:0 2px 0 #6d4a14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt{margin:7px 4px 0;font:400 17px/1.15 Inst,serif;color:var(--cream);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 3px #000}
+.rt{display:flex;gap:1px;justify-content:center;margin-top:4px}
+.cell .star{position:absolute;right:14px;top:18px;z-index:5;width:44px;height:44px;background:transparent;border-radius:0;color:#fff9;opacity:0;transition:opacity .2s}.chip span{white-space:nowrap}.cell .star svg{width:18px;height:18px;filter:drop-shadow(0 1px 2px #000)}.cell:hover .star,.cell .star[aria-pressed=true],.cell .star:focus-visible{opacity:1}.cell .star[aria-pressed=true]{color:#f5c84c}
+@media (hover:none){.cell .star{opacity:.85}}
+.none{text-align:center;opacity:.8;padding:40px 0}
+.empty{position:relative;max-width:520px;margin:50px auto 0;padding:46px 26px 30px;border-radius:14px;background:linear-gradient(#4b2d1a,#3b2314);box-shadow:inset 0 0 0 3px #2a170c,0 14px 30px rgba(0,0,0,.5);text-align:center}.empty .plq{top:-14px}
+.empty h2{font:400 32px/1.1 Inst,serif;color:var(--cream)}.empty p{color:#d9c59a}
+.tabs{flex-wrap:nowrap;position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;display:flex;gap:2px;padding:6px;border-radius:16px;padding-top:6px;background:linear-gradient(#5e3b22,#3b2314);box-shadow:inset 0 0 0 2px #c79a3b88,0 12px 30px rgba(0,0,0,.6);max-width:calc(100vw - 16px)}
+.chip{display:flex!important;flex-direction:column;align-items:center;gap:3px;border:0!important;border-radius:12px!important;background:none!important;color:#d9c59a!important;padding:6px 10px!important;min-width:0;flex:1;font:600 11.5px Barlow,sans-serif!important}.chip svg{width:22px;height:22px}
+.chip[aria-pressed=true]{background:linear-gradient(#2a170c,#3b2314)!important;color:var(--brass)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+#drop{background:rgba(42,23,12,.9)}
+#toast{background:#2a170c;color:var(--cream);box-shadow:0 0 0 2px var(--brass)}
+@media(max-width:560px){.sh{--rh:292px}h1{display:none}header{padding:10px 12px!important;gap:10px!important}.btn{padding:0 14px}.chip{padding:6px 4px!important;font-size:10.5px!important}.tabs{width:calc(100vw - 16px)}.sh{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));padding:0 4px}.bk .cov{width:min(100%,104px)}}
 </style>
 </head>
 <body>
@@ -54,7 +87,6 @@ h1 i{color:var(--brass)}
 .chip{appearance:none;cursor:pointer;border:1.5px solid var(--line);background:transparent;border-radius:99px;padding:6px 15px;font-weight:600}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--wall);border-color:var(--ink)}
 main{padding:22px clamp(16px,4vw,44px) 60px}
-#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 22px}
 .bk{appearance:none;border:0;background:none;padding:0;text-align:left;cursor:pointer;position:relative;display:block;width:100%}
 .cov{aspect-ratio:3/4;border-radius:3px 7px 7px 3px;background:var(--spine);overflow:hidden;position:relative;box-shadow:0 10px 0 -4px rgba(0,0,0,.12),6px 10px 18px rgba(23,32,47,.25);transition:transform .2s}@media (hover:hover) and (pointer:fine){.bk:hover .cov{transform:translateY(-4px) rotate(-.6deg)}}
 .cov:before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.12));z-index:2}
@@ -69,14 +101,6 @@ main{padding:22px clamp(16px,4vw,44px) 60px}
 .empty h2{font:400 34px/1.1 Inst,serif;margin:18px 0 8px}.empty p{color:var(--mute);margin:0 0 20px}
 #drop{position:fixed;inset:0;background:rgba(23,32,47,.82);color:#fff;display:none;place-items:center;font:400 40px Inst,serif;z-index:30}
 #drop.on{display:grid}
-.disc{display:grid;gap:16px;max-width:860px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.hit{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-.hit b{font:400 20px/1.15 Inst,serif;display:block}
-.hit a{color:var(--brass2);font-weight:600;white-space:nowrap}
-.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.src a{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;text-decoration:none;color:var(--ink)}
-.src b{font:400 22px Inst,serif;display:block}.src span{font-size:14px;color:var(--mute)}
 /* reader */
 #rd{position:fixed;inset:0;background:#2a2d33;display:none;flex-direction:column;z-index:20}
 #rd.on{display:flex}
@@ -97,13 +121,13 @@ button.chip{min-height:44px;}
 #add2{min-height:44px;}
 </style>
 <header>
-  <h1>PDF <i>Library</i></h1><div class="sp"></div>
-  <input id="q" type="search" placeholder="Search my books" aria-label="Search my books">
-  <button class="btn" id="add">Add books</button>
+  <div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9c-3-2.4-7-3-11-1.6v17c4-1.4 8-.8 11 1.6 3-2.4 7-3 11-1.6v-17C23 6 19 6.6 16 9zM16 9v17"/></svg><h1>The Bookshelf</h1></div>
+  <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search my books"></div>
+  <button class="btn" id="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add books</button>
   <input type="file" id="file" accept=".pdf,.txt,.cbz,.zip,application/pdf,text/plain" multiple hidden>
 </header>
-<div class="tabs" id="tabs" role="group" aria-label="Show"></div>
 <main id="main"></main>
+<nav class="tabs" id="tabs" role="group" aria-label="Show"></nav>
 <div id="drop">Drop your books here</div>
 <div id="rd" role="dialog" aria-label="Reader">
   <div id="bar">
@@ -174,73 +198,36 @@ addEventListener('dragleave',()=>{dc=Math.max(0,dc-1);if(!dc)$('#drop').classLis
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();dc=0;$('#drop').classList.remove('on');addMany(e.dataTransfer.files);});
 // ---------- library view ----------
-const TABS=[['all','All'],['reading','Reading'],['unread','Not started'],['done','Finished'],['star','Starred'],['classics','Classics'],['find','Find free books']];
-function tabsUI(){const t=$('#tabs');t.textContent='';TABS.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',k===tab);b.onclick=()=>{tab=k;tabsUI();render();};t.appendChild(b);});}
+const TABS=[['all','My Shelves','<path d="M4 20V6M9 20V4M14 20V8M19 20l-2-14"/><path d="M3 20h18"/>'],['reading','Reading','<path d="M12 6c-2-1.5-5-2-8-1v13c3-1 6-.5 8 1 2-1.5 5-2 8-1V5c-3-1-6-.5-8 1zM12 6v13"/>'],['unread','Not started','<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M6 17h12M10 7h4"/>'],['star','Starred','<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'],['done','Finished','<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9.5 11.5l2 2 3.5-4"/>']];
+function tabsUI(){const t=$('#tabs');t.textContent='';TABS.forEach(([k,n,ic])=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg><span>'+n+'</span>';b.setAttribute('aria-pressed',k===tab);b.onclick=()=>{tab=k;tabsUI();render();};t.appendChild(b);});}
 const pct=b=>b.type==='pdf'?Math.round((b.page-1)/Math.max(1,b.pages-1)*100):(b.pct||0);
 const status=b=>pct(b)>=98?'done':(b.opened&&pct(b)>0)?'reading':'unread';
 const STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
 const SPINES=['#223a5e','#5b2a3c','#2e5a4a','#6a4a1e','#3b3566','#7a3b2a'];
 
-// ---------- classics shelf: public-domain books with drawn covers ----------
-const CLASSICS=[
-['Sherlock Holmes: The Adventures','Arthur Conan Doyle',1661,'Sherlock'],['The Hound of the Baskervilles','Arthur Conan Doyle',2852,'Baskervilles'],['A Study in Scarlet','Arthur Conan Doyle',244,'Scarlet'],['The Sign of the Four','Arthur Conan Doyle',2097,'Four'],
-['Pride and Prejudice','Jane Austen',1342,'Pride and Prejudice'],['Emma','Jane Austen',158,'Emma'],['Sense and Sensibility','Jane Austen',161,'Sense and Sensibility'],
-['The Mysterious Affair at Styles','Agatha Christie',863,'Styles'],['The Secret Adversary','Agatha Christie',1155,'Secret Adversary'],
-["Alice's Adventures in Wonderland",'Lewis Carroll',11,'Alice'],['Frankenstein','Mary Shelley',84,'Frankenstein'],['Dracula','Bram Stoker',345,'Dracula'],['Jane Eyre','Charlotte Brontë',1260,'Jane Eyre'],['Wuthering Heights','Emily Brontë',768,'Wuthering'],
-['Great Expectations','Charles Dickens',1400,'Great Expectations'],['A Tale of Two Cities','Charles Dickens',98,'Two Cities'],['The Picture of Dorian Gray','Oscar Wilde',174,'Dorian'],['Treasure Island','Robert Louis Stevenson',120,'Treasure Island'],
-['The Wonderful Wizard of Oz','L. Frank Baum',55,'Oz'],['Peter Pan','J. M. Barrie',16,'Peter'],['The Jungle Book','Rudyard Kipling',236,'Jungle'],['Little Women','Louisa May Alcott',514,'Little Women'],['Moby Dick','Herman Melville',2701,'Moby']];
-const PAL=[['#1d3557','#e9c46a'],['#5b2a3c','#f1d7a8'],['#2e5a4a','#f2e8c9'],['#6a4a1e','#f4e3b5'],['#3b3566','#f0e6ff'],['#7a3b2a','#ffe8c2'],['#14213d','#fca311'],['#3d405b','#f4f1de']];
-function wrap(c,t,w){const ws=t.split(' ');const L=[];let l='';ws.forEach(x=>{const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){L.push(l);l=x;}else l=n;});L.push(l);return L;}
-async function mkCover(title,author,k){
-  try{await document.fonts.load('400 40px Inst');await document.fonts.load('600 20px Barlow');}catch(e){}
-  const c=document.createElement('canvas');c.width=300;c.height=400;const x=c.getContext('2d'),[bg,fg]=PAL[k%PAL.length];
-  x.fillStyle=bg;x.fillRect(0,0,300,400);x.strokeStyle=fg;x.lineWidth=2;x.strokeRect(26,22,258,356);x.lineWidth=1;x.strokeRect(33,29,244,342);
-  x.fillStyle=fg;x.textAlign='center';let fs=40,L;do{x.font='400 '+fs+'px Inst,serif';L=wrap(x,title,210);fs-=2;}while((L.length>4||L.length*fs*1.05>170)&&fs>20);
-  const lh=fs*1.12;let y=96;L.forEach(t=>{x.fillText(t,155,y);y+=lh;});
-  // small ornament, differs per book
-  x.save();x.translate(155,y+16);x.lineWidth=2;x.beginPath();x.moveTo(-50,0);x.lineTo(-12,0);x.moveTo(12,0);x.lineTo(50,0);x.stroke();x.rotate(Math.PI/4);const o=[0,1,2][k%3];
-  if(o===0)x.strokeRect(-5,-5,10,10);else if(o===1){x.beginPath();x.arc(0,0,6,0,7);x.stroke();}else{x.fillRect(-4,-4,8,8);}x.restore();
-  x.font='600 17px Barlow,sans-serif';x.globalAlpha=.9;x.fillText(author.toUpperCase().split('').join(String.fromCharCode(8202)),155,342);
-  return c.toDataURL('image/jpeg',.85);
+const TITLES={all:'My Shelves',reading:'Continue reading',unread:'Not started',star:'Starred',done:'Finished'};
+function bookCell(b,i){
+  const d=document.createElement('div');d.className='cell';d.style.setProperty('--i',i);
+  const c=b.cover?'<img alt="" src="'+b.cover+'">':'<div class="ph" style="background:'+SPINES[(b.title.length+i)%SPINES.length]+'">'+esc(b.title)+'</div>';
+  const tag=pct(b)>=98?'Finished':b.type==='pdf'?(b.opened?'Page '+b.page+' of '+b.pages:b.pages+' pages'):(pct(b)?pct(b)+'% read':'Text');
+  d.innerHTML='<button class="bk" aria-label="Open '+esc(b.title)+'"><div class="cov">'+c+(b.star?'<i class="rib" aria-hidden="true"></i>':'')+'</div><div class="tag">'+esc(tag)+'</div>'+(b.rate?'<div class="rt" aria-label="Rated '+b.rate+' of 5">'+stars(b.rate,13)+'</div>':'')+'<div class="tt">'+esc(b.title)+'</div></button><button class="star" aria-label="Star '+esc(b.title)+'" aria-pressed="'+b.star+'">'+STAR+'</button>';
+  const bk=d.querySelector('.bk');
+  bk.onclick=()=>{bk.classList.add('pull');setTimeout(()=>{bk.classList.remove('pull');openBook(b);},260);};
+  d.querySelector('.star').onclick=e=>{b.star=!b.star;putBook(b);e.currentTarget.setAttribute('aria-pressed',b.star);render();};
+  bk.oncontextmenu=e=>{e.preventDefault();manage(b);};
+  return d;
 }
-const stripPG=t=>{const a=t.search(/\*\*\* ?START OF (THE|THIS) PROJECT GUTENBERG[^\n]*\n/i);if(a>=0){t=t.slice(t.indexOf('\n',a)+1);}const z=t.search(/\*\*\* ?END OF (THE|THIS) PROJECT GUTENBERG/i);if(z>0)t=t.slice(0,z);return t.trim().replace(/\r/g,'').replace(/([^\n])\n(?!\n)/g,'$1 ');};
-async function getClassic(i){
-  const [title,author,id,key]=CLASSICS[i];toast('Downloading '+title+'…');
-  const urls=['https://www.gutenberg.org/cache/epub/'+id+'/pg'+id+'.txt','https://www.gutenberg.org/files/'+id+'/'+id+'-0.txt','https://gutenberg.pglaf.org/cache/epub/'+id+'/pg'+id+'.txt'];
-  let txt=null;
-  for(const u of urls){try{const r=await fetch(u);if(!r.ok)continue;const t=await r.text();if(t.length>20000&&t.slice(0,3000).toLowerCase().includes(key.toLowerCase().split(' ')[0])){txt=t;break;}}catch(e){}}
-  if(!txt){toast('Could not download it here. Opening the Gutenberg page: save the .txt, then use Add books.');setTimeout(()=>window.open('https://www.gutenberg.org/ebooks/'+id,'_blank','noopener'),1200);return;}
-  txt=stripPG(txt);const f=new Blob([txt],{type:'text/plain'});
-  const b={id:'c'+id,classic:id,title,author,type:'txt',size:f.size,added:Date.now(),opened:0,page:1,pages:100,star:false,bms:[],cover:await mkCover(title,author,i)};
-  await tx(['books','files'],'readwrite',t=>{t.objectStore('files').put(f,b.id);t.objectStore('books').put(b);});books.push(b);render();toast('Added to your shelf');
-}
-function classics(m){
-  m.innerHTML='<p class="sub" style="margin:0 0 14px;max-width:560px">Free classics from Project Gutenberg, all public domain. Tap a book to put it on your shelf; it is stored on this device only.</p><div id="shelf"></div>';const sh=$('#shelf');
-  CLASSICS.forEach((c,i)=>{const own=books.find(b=>b.classic===c[2]);const d=document.createElement('div');d.style.position='relative';
-    d.innerHTML='<button class="bk'+(own?'':' get')+'" aria-label="'+(own?'Open ':'Get ')+esc(c[0])+'"><div class="cov"><canvas width="300" height="400" style="width:100%;height:100%;display:block"></canvas>'+(own?'':'<div class="cl">Tap to get</div>')+'</div><div class="tt">'+esc(c[0])+'</div><div class="sub">'+esc(c[1])+'</div></button>'+(own?'<span class="own" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>':'');
-    mkCover(c[0],c[1],i).then(u=>{const im=new Image();im.onload=()=>{const cv=d.querySelector('canvas');if(cv)cv.getContext('2d').drawImage(im,0,0);};im.src=u;});
-    d.querySelector('.bk').onclick=()=>own?openBook(own):getClassic(i);sh.appendChild(d);});
-}
+function shelfSection(name,list){const sec=document.createElement('section');sec.innerHTML='<div class="plq"><span>'+esc(name)+'</span></div><div class="sh"></div>';const sh=sec.querySelector('.sh');list.forEach((b,i)=>sh.appendChild(bookCell(b,i)));return sec;}
 function render(){
-  const m=$('#main');
-  if(tab==='find'){return finder(m);}
-  if(tab==='classics'){return classics(m);}
-  let list=books.filter(b=>(tab==='all'||(tab==='star'?b.star:status(b)===tab))&&(!query||b.title.toLowerCase().includes(query)));
-  list.sort((a,b)=>Math.max(b.opened,b.added)-Math.max(a.opened,a.added));
-  if(!books.length){m.innerHTML='<div class="empty"><svg viewBox="0 0 120 80" width="160" fill="none" stroke="#17202f" stroke-width="3" stroke-linecap="round"><path d="M10 72h100"/><rect x="18" y="20" width="16" height="52" rx="2" fill="#b8862b"/><rect x="38" y="10" width="14" height="62" rx="2" fill="#223a5e"/><rect x="56" y="26" width="18" height="46" rx="2" fill="#5b2a3c"/><path d="M82 72l10-46 14 4-10 44z" fill="#2e5a4a"/></svg><h2>Your shelf is empty</h2><p>Add your own PDFs or text books. They stay on this device and are never uploaded.</p><button class="btn" id="add2">Add books</button> <button class="btn" id="cls2" style="background:none;color:var(--ink);border:1px solid var(--ink)">Browse classics</button></div>';$('#add2').onclick=()=>$('#file').click();$('#cls2').onclick=()=>{tab='classics';tabsUI();render();};return;}
-  if(!list.length){m.innerHTML='<p class="sub">Nothing here yet.</p>';return;}
-  const last=books.filter(b=>b.opened&&pct(b)<98).sort((a,b)=>b.opened-a.opened)[0];let strip='';
-  if(last&&tab==='all'&&!query){const c=last.cover?'<img alt="" src="'+last.cover+'">':'<div class="ph" style="background:'+SPINES[last.title.length%SPINES.length]+';font-size:11px;padding:6px">'+esc(last.title)+'</div>';strip='<div class="cont"><div class="cov">'+c+'</div><div class="ct"><b>'+esc(last.title)+'</b><div class="sub">'+(last.type==='pdf'?'Page '+last.page+' of '+last.pages:pct(last)+'% read')+(last.bms.length?' · '+last.bms.length+' bookmark'+(last.bms.length>1?'s':''):'')+'</div></div><button class="btn" id="cont">Continue reading</button></div>';}
-  m.innerHTML=strip+'<div id="shelf"></div>';const sh=$('#shelf');if(last&&strip)$('#cont').onclick=()=>openBook(last);
-  list.forEach((b,i)=>{
-    const d=document.createElement('div');d.style.position='relative';
-    const c=b.cover?'<img alt="" src="'+b.cover+'">':'<div class="ph" style="background:'+SPINES[(b.title.length+i)%SPINES.length]+'">'+esc(b.title)+'</div>';
-    d.innerHTML='<button class="bk" aria-label="Open '+esc(b.title)+'"><div class="cov">'+c+'</div><div class="pg"><i style="width:'+pct(b)+'%"></i></div><div class="tt">'+esc(b.title)+'</div><div class="sub">'+(b.type==='pdf'?b.pages+' pages':'Text')+' · '+(pct(b)?pct(b)+'% read':'Not started')+'</div>'+(b.rate?'<div class="rt" aria-label="Rated '+b.rate+' of 5">'+stars(b.rate,14)+'</div>':'')+'</button><button class="star" aria-label="Star" aria-pressed="'+b.star+'">'+STAR+'</button>';
-    d.querySelector('.bk').onclick=()=>openBook(b);
-    d.querySelector('.star').onclick=e=>{b.star=!b.star;putBook(b);e.currentTarget.setAttribute('aria-pressed',b.star);};
-    d.querySelector('.bk').oncontextmenu=e=>{e.preventDefault();manage(b);};
-    sh.appendChild(d);
-  });
+  const m=$('#main');m.textContent='';
+  if(!books.length){m.innerHTML='<div class="empty"><div class="plq"><span>Your shelf is empty</span></div><svg viewBox="0 0 120 80" width="170" fill="none" stroke="#f3e2bd" stroke-width="3" stroke-linecap="round"><path d="M8 72h104"/><rect x="18" y="22" width="16" height="50" rx="2" fill="#b8862b"/><rect x="38" y="10" width="14" height="62" rx="2" fill="#223a5e"/><rect x="56" y="28" width="18" height="44" rx="2" fill="#7a2f3c"/><path d="M82 72l10-46 14 4-10 44z" fill="#2e5a4a"/></svg><h2>Put your first book on the shelf</h2><p>Add PDFs, text books or comics (.cbz). They stay on this device and open right here.</p><button class="btn" id="add2">Add books</button></div>';$('#add2').onclick=()=>$('#file').click();return;}
+  const by=(k)=>books.filter(b=>k==='star'?b.star:status(b)===k).sort((a,b)=>Math.max(b.opened,b.added)-Math.max(a.opened,a.added));
+  const secs=[];
+  if(query){const l=books.filter(b=>b.title.toLowerCase().includes(query)).sort((a,b)=>Math.max(b.opened,b.added)-Math.max(a.opened,a.added));if(l.length)secs.push(['Search results',l]);}
+  else if(tab==='all'){[['reading','Continue reading'],['unread','Not started'],['done','Finished']].forEach(([k,n])=>{const l=by(k);if(l.length)secs.push([n,l]);});}
+  else{const l=by(tab);if(l.length)secs.push([TITLES[tab],l]);}
+  if(!secs.length){const p=document.createElement('p');p.className='none';p.textContent=query?'No book matches that search.':'Nothing on this shelf yet.';m.appendChild(p);return;}
+  secs.forEach(([n,l])=>m.appendChild(shelfSection(n,l)));
 }
 function manage(b){
   const n=prompt('Rename this book. Leave empty and press OK to remove it from the library.',b.title);
@@ -251,21 +238,7 @@ function manage(b){
 let pressT=0;
 document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.bk');if(!k)return;clearTimeout(pressT);pressT=setTimeout(()=>k.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true})),700);});
 ['pointerup','pointermove','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(pressT)));
-$('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();if(tab==='find')tab='all',tabsUI();render();};
-// ---------- finding free, legal books ----------
-function finder(m){
-  m.innerHTML='<div class="disc"><div><div style="font:400 30px Inst,serif">Free and legal books</div><p class="sub" style="margin:4px 0 0">These sites offer books that are in the public domain or openly licensed. Download one, then add it to your shelf here.</p></div>'+
-  '<div class="src"><a href="https://www.gutenberg.org" target="_blank" rel="noopener"><b>Project Gutenberg</b><span>Over 70,000 classics. Plain text and ebook files.</span></a><a href="https://www.peppercarrot.com/en/download/" target="_blank" rel="noopener"><b>Pepper&amp;Carrot (comic)</b><span>Free English webcomic, openly licensed. Download the episodes and add them.</span></a><a href="https://mangaplus.shueisha.co.jp" target="_blank" rel="noopener"><b>Manga Plus (official)</b><span>Free English chapters of big manga. Read on their site; they cannot be downloaded.</span></a><a href="https://www.webtoons.com/en/" target="_blank" rel="noopener"><b>Webtoon (official)</b><span>Free English webtoons and manhwa, read on their site.</span></a><a href="https://openlibrary.org/read" target="_blank" rel="noopener"><b>Open Library</b><span>Borrow or read free editions online.</span></a><a href="https://standardebooks.org" target="_blank" rel="noopener"><b>Standard Ebooks</b><span>Beautifully formatted public domain ebooks.</span></a></div>'+
-  '<form class="row" id="gf"><input id="gq" type="search" placeholder="Search Project Gutenberg by title or author" aria-label="Search Project Gutenberg" style="flex:1;min-width:200px;padding:10px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card)"><button class="btn" type="submit">Search</button></form><div id="gr" class="disc" style="gap:10px"></div></div>';
-  $('#gf').onsubmit=async e=>{
-    e.preventDefault();const q=$('#gq').value.trim(),out=$('#gr');if(!q)return;out.textContent='Searching…';
-    try{const r=await fetch('https://gutendex.com/books/?search='+encodeURIComponent(q)),j=await r.json();out.textContent='';
-      if(!j.results.length){out.textContent='No books found.';return;}
-      j.results.slice(0,12).forEach(b=>{const d=document.createElement('div');d.className='hit';const a=(b.authors[0]&&b.authors[0].name)||'Unknown author';
-        d.innerHTML='<div><b>'+esc(b.title)+'</b><span class="sub">'+esc(a)+'</span></div><a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/'+b.id+'">Get this book</a>';out.appendChild(d);});}
-    catch(err){out.textContent='Search is not available right now. Use the links above.';}
-  };
-}
+$('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();render();};
 // ---------- reader ----------
 const R={b:null,doc:null,page:1,zoom:0,rt:0,txtFn:null};
 const cnv=$('#cnv'),view=$('#view'),txt=$('#txt');

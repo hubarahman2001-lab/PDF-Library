@@ -1,0 +1,1 @@
+- Rebuilt as a walnut bookshelf with brass plaques and a bottom nav. Removed Classics and Find free books (they sent people to other sites). Test: add a PDF, it appears on a shelf; tap it to open.
